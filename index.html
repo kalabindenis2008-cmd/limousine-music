@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Limousine Music — Kai Angel. Музыкальная страница Limousine Music — Kai Angel с синхронизированными строками и переводом.">
+  <meta name="theme-color" content="#0D0D0F">
+  <title>Limousine Music — Kai Angel</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230D0D0F'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23B99AEF'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page">
+    <header class="masthead" aria-label="Limousine Music">
+      <span class="masthead__mark">LIM<span aria-hidden="true">/</span>MUSIC</span>
+      <span class="masthead__meta">A little song, a lot of feeling · For Aziza</span>
+    </header>
+
+    <main class="stage">
+      <!-- Original lyrics -->
+      <section class="lyrics-panel" aria-labelledby="original-title">
+        <div class="lyrics-head">
+          <h2 id="original-title">Original lyrics</h2>
+        </div>
+        <div class="lyrics-viewport" id="originalViewport">
+          <ol class="lyrics-track" id="originalTrack" aria-live="off"></ol>
+        </div>
+        <figure class="memory-photo memory-photo--top memory-photo--top-left" id="memoryPhotoDenis">
+          <img src="assets/photos/denis-top.jpg" alt="Денис" />
+          <figcaption>это я ♡</figcaption>
+        </figure>
+        <div class="memory-photo memory-photo--left" id="memoryPhotoLeft">
+          <img src="assets/photos/aziza-left.jpg" alt="Совместная фотография" />
+          <span>маленькие моменты ♡</span>
+        </div>
+      </section>
+
+      <!-- Player -->
+      <section class="player" aria-label="Музыкальный плеер">
+        <div class="dedication-banner" aria-label="Посвящение Азизе">
+          <span class="dedication-banner__side">Для тебя</span>
+          <span class="dedication-banner__avatar"><img src="assets/photos/message-bg.jpg" alt="" /></span>
+          <span class="dedication-banner__side">Азиза <span aria-hidden="true">♡</span></span>
+          <span class="dedication-banner__message">Ты делаешь этот мир немного прекраснее.</span>
+        </div>
+
+        <div class="cover">
+          <img id="cover" src="assets/cover.png" width="689" height="689"
+               alt="Чёрно-белая фотография: человек в тёмной одежде в коридоре с повторяющимися геометрическими рамками">
+        </div>
+
+        <div class="player__meta">
+          <h1 class="player__title">Limousine Music</h1>
+          <p class="player__artist">Kai Angel <span aria-hidden="true">·</span> Single</p>
+          <p class="dedication">Для тебя, Азиза ♡<span class="dedication__subline">Ты делаешь этот мир немного прекраснее.</span></p>
+        </div>
+
+        <div class="transport">
+          <button class="play" id="playBtn" type="button" aria-label="Воспроизвести">
+            <span class="play__icon play__icon--play" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false">
+                <path d="M8.4 5.2c0-.9 1-1.4 1.7-.9l9.1 6.8c.6.4.6 1.4 0 1.8l-9.1 6.8c-.7.5-1.7 0-1.7-.9V5.2Z"/>
+              </svg>
+            </span>
+            <span class="play__icon play__icon--pause" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false">
+                <rect x="6.5" y="5" width="4" height="14" rx="1.6"/>
+                <rect x="13.5" y="5" width="4" height="14" rx="1.6"/>
+              </svg>
+            </span>
+          </button>
+        </div>
+
+        <div class="timeline">
+          <div class="seek" id="seek" role="slider" tabindex="0"
+               aria-label="Позиция воспроизведения"
+               aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"
+               aria-valuetext="00:00">
+            <div class="seek__rail">
+              <div class="seek__fill" id="seekFill"></div>
+            </div>
+            <span class="seek__thumb" id="seekThumb" aria-hidden="true"></span>
+          </div>
+          <div class="times">
+            <span id="elapsed">00:00</span>
+            <span id="duration">--:--</span>
+          </div>
+        </div>
+
+        <div class="volume-row">
+          <button class="mute" id="muteBtn" type="button" aria-label="Выключить звук" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path class="mute__speaker" d="M4.5 9.2h3.1l4.2-3.4c.5-.4 1.2-.1 1.2.5v11.4c0 .6-.7.9-1.2.5l-4.2-3.4H4.5a1 1 0 0 1-1-1V10.2a1 1 0 0 1 1-1Z"/>
+              <path class="mute__wave" d="M16.2 9.1a4.2 4.2 0 0 1 0 5.8M18.6 6.8a7.4 7.4 0 0 1 0 10.4"/>
+              <path class="mute__slash" d="M16 9.5l5 5M21 9.5l-5 5"/>
+            </svg>
+          </button>
+          <div class="volume" id="volume" role="slider" tabindex="0"
+               aria-label="Громкость" aria-valuemin="0" aria-valuemax="100" aria-valuenow="72"
+               aria-valuetext="72%">
+            <div class="volume__rail">
+              <div class="volume__fill" id="volumeFill"></div>
+            </div>
+            <span class="volume__thumb" id="volumeThumb" aria-hidden="true"></span>
+          </div>
+        </div>
+
+        <p class="status" id="status" role="status" aria-live="polite" hidden></p>
+        <section class="finale-card" id="finaleCard" aria-live="polite" aria-label="Послание для Азизы">
+          <p class="finale-card__eyebrow">И напоследок · для тебя</p>
+          <p class="finale" id="finale"></p>
+          <span class="finale-card__heart" aria-hidden="true">♡</span>
+        </section>
+      </section>
+
+      <!-- Russian translation -->
+      <section class="lyrics-panel" aria-labelledby="translation-title">
+        <div class="lyrics-head">
+          <h2 id="translation-title">Русский перевод</h2>
+        </div>
+        <div class="lyrics-viewport" id="translationViewport">
+          <ol class="lyrics-track" id="translationTrack" aria-live="off"></ol>
+        </div>
+        <figure class="memory-photo memory-photo--top memory-photo--top-right" id="memoryPhotoAziza">
+          <img src="assets/photos/aziza-top.jpg" alt="Азиза" />
+          <figcaption>это ты ♡</figcaption>
+        </figure>
+        <div class="memory-photo memory-photo--right" id="memoryPhotoRight">
+          <img src="assets/photos/aziza-right.jpg" alt="Совместная фотография" />
+          <span>и пусть их будет больше ♡</span>
+        </div>
+      </section>
+    </main>
+
+    <!-- A new chapter after the song: ten reasons, kept separate from the original player. -->
+    <section class="reasons-section" id="reasonsGallery" aria-labelledby="reasons-title">
+      <div class="reasons-section__intro">
+        <span class="reasons-section__eyebrow">ещё немного о тебе</span>
+        <h2 id="reasons-title">10 причин, почему ты особенная для меня</h2>
+        <p>Каждая фотография — маленькая причина, по которой ты мне дорога.</p>
+      </div>
+      <div class="heart-gallery" aria-label="Фотографии, расположенные в форме сердца">
+        <div class="heart-gallery__glow" aria-hidden="true"></div>
+        <svg class="heart-gallery__shape" viewBox="0 0 520 470" aria-hidden="true">
+          <defs>
+            <linearGradient id="loveHeartGradient" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#ff9ab7"/>
+              <stop offset=".52" stop-color="#ed527b"/>
+              <stop offset="1" stop-color="#a91f4d"/>
+            </linearGradient>
+            <filter id="loveHeartShadow" x="-40%" y="-40%" width="180%" height="180%">
+              <feGaussianBlur stdDeviation="13"/>
+            </filter>
+          </defs>
+          <path d="M260 425 C218 389 35 260 35 145 C35 61 135 22 207 91 C230 113 247 136 260 157 C273 136 290 113 313 91 C385 22 485 61 485 145 C485 260 302 389 260 425Z" fill="#e94372" opacity=".38" filter="url(#loveHeartShadow)"/>
+          <path d="M260 425 C218 389 35 260 35 145 C35 61 135 22 207 91 C230 113 247 136 260 157 C273 136 290 113 313 91 C385 22 485 61 485 145 C485 260 302 389 260 425Z" fill="url(#loveHeartGradient)" stroke="#ffd5e1" stroke-opacity=".8" stroke-width="3"/>
+          <path d="M260 390 C218 355 72 247 72 151 C72 91 139 62 192 111 C220 137 242 169 260 195 C278 169 300 137 328 111 C381 62 448 91 448 151 C448 247 302 355 260 390Z" fill="none" stroke="#ffdce6" stroke-opacity=".38" stroke-width="2"/>
+        </svg>
+        <div class="heart-gallery__love" aria-label="Love">
+          <span class="heart-gallery__love-small">with love</span>
+          <strong>LOVE</strong>
+          <span class="heart-gallery__love-spark">♡</span>
+        </div>
+
+        <figure class="reason-card reason-card--1"><div class="reason-card__photo"><img src="assets/photos/heart-01.jpg" alt="Фотография 1" loading="lazy"></div><figcaption>За твою улыбку</figcaption></figure>
+        <figure class="reason-card reason-card--2"><div class="reason-card__photo"><img src="assets/photos/heart-02.jpg" alt="Фотография 2" loading="lazy"></div><figcaption>За твою красоту</figcaption></figure>
+        <figure class="reason-card reason-card--3"><div class="reason-card__photo"><img src="assets/photos/heart-03.jpg" alt="Фотография 3" loading="lazy"></div><figcaption>За твою доброту</figcaption></figure>
+        <figure class="reason-card reason-card--4"><div class="reason-card__photo"><img src="assets/photos/heart-04.jpg" alt="Фотография 4" loading="lazy"></div><figcaption>За твои красивые глаза</figcaption></figure>
+        <figure class="reason-card reason-card--5"><div class="reason-card__photo"><img src="assets/photos/heart-05.jpg" alt="Фотография 5" loading="lazy"></div><figcaption>За твою искренность</figcaption></figure>
+        <figure class="reason-card reason-card--6"><div class="reason-card__photo"><img src="assets/photos/heart-06.jpg" alt="Фотография 6" loading="lazy"></div><figcaption>За твою неповторимость</figcaption></figure>
+        <figure class="reason-card reason-card--7"><div class="reason-card__photo"><img src="assets/photos/heart-07.jpg" alt="Фотография 7" loading="lazy"></div><figcaption>За красоту твоего тела</figcaption></figure>
+        <figure class="reason-card reason-card--8"><div class="reason-card__photo"><img src="assets/photos/heart-08.jpg" alt="Фотография 8" loading="lazy"></div><figcaption>За твоё чувство юмора</figcaption></figure>
+        <figure class="reason-card reason-card--9"><div class="reason-card__photo"><img src="assets/photos/heart-09.jpg" alt="Фотография 9" loading="lazy"></div><figcaption>За то, как ты умеешь поднимать настроение</figcaption></figure>
+        <figure class="reason-card reason-card--10"><div class="reason-card__photo"><img src="assets/photos/heart-10.jpg" alt="Фотография 10" loading="lazy"></div><figcaption>Просто за то, что ты есть</figcaption></figure>
+        <figure class="reason-card reason-card--extra"><div class="reason-card__photo"><img src="assets/photos/heart-extra.jpg" alt="Азиза в новогодней шапке с подругой" loading="lazy"></div><figcaption>За наши тёплые моменты ♡</figcaption></figure>
+      </div>
+      <p class="reasons-section__closing">И это только десять из множества причин <span aria-hidden="true">♡</span></p>
+    </section>
+
+    <footer class="foot">
+      <span>с теплом · для Азизы <span aria-hidden="true">♡</span></span>
+    </footer>
+  </div>
+
+  <audio id="audio" preload="metadata"></audio>
+  <script src="assets/lyrics.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
